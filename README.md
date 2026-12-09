@@ -12,6 +12,10 @@ There are two versions:
   - It has more extras: stats, trophies, and follower insights.
   - It syncs through your Claude account, but it can't show post pictures.
 
+## Corrugator Career Ladder
+
+`corrugator/index.html` is a separate, self-contained app: a study guide and progress tracker for working up a corrugated box plant, from stacker helper through roll stand, single facer, double backer and the knife room to lead operator, supervisor and plant manager. Tap a station on the drawn corrugator line or a rung of the ladder to see the job in depth (daily shift, equipment, quality, safety, skills checklist, how to move up, and a quiz). On GitHub Pages it's at https://hackerx17.github.io/New/corrugator/. Progress is saved in the browser.
+
 ## The website
 
 `site/index.src.html` is the source. `./scripts/build.sh` writes the finished page to `index.html` at the repo root, copying in the Instagram export reader from `savepoint/app.html` so the two versions read files the same way. GitHub Pages serves `index.html`.

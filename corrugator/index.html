@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corrugator Career Ladder</title>
+<meta name="claude:search" content="A field guide and progress tracker for working your way up a corrugated box plant, from stacker helper through single facer, double backer and knife room to lead operator, supervisor and plant manager. Tap a station on the drawn corrugator line or a rung of the ladder to read what each job does in depth, check off skills, and take a short quiz before moving up. Kraft-brown, corrugated-board look with a flute glossary and defect troubleshooting chart.">
+<meta name="theme-color" content="#b9824a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday learning tool for plant workers: plain, direct, shop-floor words
+   IDEA a sheet of corrugated board and the plant's own line: kraft liner, fluted edge, yellow safety paint, load tags
+   PICTURE the corrugator drawn end to end, every station tappable and tied to the job that runs it
+   COLOUR kraft brown ground, dark brown ink, safety yellow for "you are here", red only for danger
+   TYPE Barlow Condensed (plant signage) + Barlow
+   LAYOUT title over the full-width line drawing; below, ladder left and job sheet right; stacked on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4e9d6,#18110b);--paper:light-dark(#fffaf1,#241a11);--kraft:light-dark(#b9824a,#8a5d31);--kraft2:light-dark(#d9b17f,#5a3d22);
+--ink:light-dark(#2a1b0e,#f3e6d2);--mut:light-dark(#6b5339,#c4ad8f);--line:light-dark(#dcc6a4,#3d2d1d);
+--yel:#f6c400;--onyel:#231500;--red:light-dark(#c2271c,#ff7a6b);--ok:light-dark(#2f7a2a,#7fd36f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:700}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--kraft);color:#1e1208;padding-bottom:0}
+:root[data-theme=dark] .top{color:#fbeedd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top{color:#fbeedd}}
+.top p.lede{max-width:62ch;margin-top:10px;font-size:17.5px}
+.flute{display:block;width:100%;height:26px;background:var(--kraft)}
+.flute path{fill:var(--bg)}
+.map{background:var(--paper);border-radius:14px 14px 0 0;margin-top:22px;padding:10px 6px 4px}
+.map .scroll{overflow-x:auto}
+.map svg{display:block;min-width:900px;width:100%;height:auto}
+.maphint{font-size:14px;color:var(--mut);padding:2px 12px 8px}
+.st{cursor:pointer}
+.st .hot{fill:transparent;stroke:transparent;stroke-width:3;rx:10}
+.st:hover .hot,.st:focus .hot{fill:color-mix(in srgb,var(--yel) 22%,transparent)}
+.st.sel .hot{fill:color-mix(in srgb,var(--yel) 30%,transparent);stroke:var(--yel)}
+.st:focus{outline:none}
+svg text{font-family:"Barlow Condensed",sans-serif;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.web{fill:none;stroke:var(--kraft);stroke-width:5;stroke-linecap:round}
+.run{fill:none;stroke:var(--yel);stroke-width:2;stroke-dasharray:6 22;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@media(prefers-reduced-motion:reduce){.run{animation:none}}
+.metal{fill:light-dark(#8d8a84,#6d6a65);stroke:light-dark(#4b4844,#2a2826);stroke-width:1.5}
+.roll{fill:var(--kraft2);stroke:var(--kraft);stroke-width:3}
+.core{fill:var(--paper);stroke:light-dark(#4b4844,#aaa);stroke-width:1.5}
+.zone{fill:color-mix(in srgb,var(--kraft) 9%,transparent)}
+.pipe{fill:none;stroke:light-dark(#9a9aa0,#77777d);stroke-width:2;stroke-dasharray:5 4}
+.main{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.ladder{position:sticky;top:12px}
+@media(max-width:900px){.ladder{position:static}}
+.ladder h2{margin-bottom:4px}
+.rails{position:relative;padding:6px 14px;border-left:8px solid var(--kraft);border-right:8px solid var(--kraft);border-radius:4px;display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.rung{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:52px;width:100%}
+.rung:hover{border-color:var(--kraft)}
+.rung.sel{border:2px solid var(--ink);padding:7px 9px}
+.rung .n{font:800 22px "Barlow Condensed",sans-serif;text-align:center;color:var(--mut)}
+.rung b{display:block;font:700 19px/1.1 "Barlow Condensed",sans-serif}
+.rung small{display:block;color:var(--mut);font-size:13.5px;line-height:1.3}
+.bar{height:5px;background:var(--line);border-radius:3px;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.here{display:inline-block;background:var(--yel);color:var(--onyel);font:700 13px Barlow,sans-serif;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.grp{font:700 15px Barlow,sans-serif;color:var(--mut);margin:12px 0 0}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:8px}
+.side .rung{grid-template-columns:minmax(0,1fr);min-height:44px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sheet header{background:var(--ink);color:var(--bg);padding:20px 22px 18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+.sheet header h2{font-size:clamp(30px,4.4vw,44px);font-weight:800}
+.sheet header .aka{color:color-mix(in srgb,var(--bg) 75%,var(--ink));font-size:15px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:color-mix(in srgb,var(--bg) 16%,transparent);border-radius:5px;padding:2px 9px;font-size:14px;font-weight:600}
+.me{background:var(--yel);color:var(--onyel);border:0;border-radius:9px;min-height:44px;padding:0 16px;font-weight:700}
+.me[aria-pressed=true]{background:transparent;color:var(--yel);border:2px solid var(--yel)}
+.jump{display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 22px;border-bottom:1px solid var(--line);font-size:15px}
+.jump a{color:var(--mut);text-decoration:none;padding:6px 0}
+.jump a:hover{color:var(--ink);text-decoration:underline}
+.sec{padding:20px 22px;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec h3{margin-bottom:10px}
+.sum{font-size:18px;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.l{margin:0;padding-left:20px}
+ul.l li{margin:5px 0}
+.phase{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 16px;border-top:1px solid var(--line);padding:10px 0}
+.phase:first-of-type{border-top:0}
+.phase h4{font-size:20px;color:var(--kraft)}
+@media(max-width:560px){.phase{grid-template-columns:minmax(0,1fr)}}
+.warn{border-left:6px solid var(--red);background:color-mix(in srgb,var(--red) 7%,transparent);padding:12px 14px;border-radius:0 8px 8px 0}
+.warn li::marker{color:var(--red)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:9px 4px;border-top:1px solid var(--line);cursor:pointer}
+.chk:first-of-type{border-top:0}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok);flex:none}
+.chk.on span{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mut) 50%,transparent)}
+.prog{font-weight:700;color:var(--ok)}
+.next{background:color-mix(in srgb,var(--yel) 18%,var(--paper));border:2px solid var(--yel);border-radius:10px;padding:14px 16px}
+.next button{background:none;border:0;padding:0;text-decoration:underline;font-weight:700}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q:first-of-type{border-top:0;padding-top:4px}
+.q p{font-weight:600;margin-bottom:8px}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.opt:hover{border-color:var(--kraft)}
+.opt.right{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border:2px solid var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.why{margin-top:8px;font-size:15px;color:var(--mut)}
+.score{font-weight:700}
+.ref{background:var(--paper);border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 17px "Barlow Condensed",sans-serif;background:var(--bg)}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;counter-reset:s;margin-top:14px}
+.flow div{background:var(--bg);border-radius:10px;padding:12px 14px}
+.flow b{display:block;font:700 19px "Barlow Condensed",sans-serif;margin-bottom:3px}
+input[type=search]{font-size:16px;width:100%;max-width:420px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+dl.gl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:0;margin:14px 0 0}
+dl.gl dt{font-weight:700;padding:8px 10px 8px 0;border-top:1px solid var(--line)}
+dl.gl dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}
+@media(max-width:560px){dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dd{border-top:0;padding-top:0}}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.tips div{border-top:4px solid var(--kraft);padding-top:8px}
+.tips b{font:700 19px "Barlow Condensed",sans-serif;display:block}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.reset{background:none;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 12px;color:var(--mut);margin-top:12px}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:700;font-size:13px;color:var(--mut)}}
+</style>
+</head>
+<body>
+
+<div class="band top">
+  <div class="in">
+    <h1>Corrugator career ladder</h1>
+    <p class="lede">Every job on a corrugated box line, from pulling stacks off the stacker to running the plant. Tap a station on the line or a rung on the ladder to see what the job really involves, check off the skills you have, and test yourself before you bid on the next spot.</p>
+    <div class="map">
+      <div class="scroll">
+        <svg id="line" viewBox="0 0 1120 330" role="group" aria-label="Corrugator line, wet end to dry end. Each station opens the job that runs it."></svg>
+      </div>
+      <p class="maphint">Paper runs left to right: the wet end builds the board, the dry end cuts and stacks it. Scroll sideways on a phone.</p>
+    </div>
+  </div>
+</div>
+<svg class="flute" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26V13 Q15 0 30 13 T60 13 T90 13 T120 13 T150 13 T180 13 T210 13 T240 13 T270 13 T300 13 T330 13 T360 13 T390 13 T420 13 T450 13 T480 13 T510 13 T540 13 T570 13 T600 13 T630 13 T660 13 T690 13 T720 13 T750 13 T780 13 T810 13 T840 13 T870 13 T900 13 T930 13 T960 13 T990 13 T1020 13 T1050 13 T1080 13 T1110 13 T1140 13 T1170 13 T1200 13 V26Z"/></svg>
+
+<div class="band">
+  <div class="in main">
+    <nav class="ladder" aria-label="Career ladder">
+      <h2>The ladder</h2>
+      <p class="mut" style="color:var(--mut);font-size:15px">Climb from rung 1. Green bars show the skills you have checked off.</p>
+      <div class="rails" id="rails"></div>
+      <p class="grp">Side paths in the plant</p>
+      <div class="side" id="side"></div>
+      <button class="reset" id="reset" type="button">Clear my progress</button>
+    </nav>
+    <article class="sheet" id="sheet" aria-live="polite"></article>
+  </div>
+</div>
+
+<section class="band ref" id="how">
+  <div class="in">
+    <h2>How the line makes board</h2>
+    <p style="max-width:70ch;margin-top:8px">A corrugator turns rolls of paper into flat sheets of corrugated board. Medium (the wavy middle) is fluted and glued to liners (the flat faces) with cooked corn or wheat starch, then the board is dried, cut and stacked. A single-wall line runs three webs; a double-wall line adds a second single facer for five.</p>
+    <div class="flow" id="flow"></div>
+  </div>
+</section>
+
+<section class="band" id="flutes">
+  <div class="in">
+    <h2>Flutes and board grades</h2>
+    <p style="max-width:70ch;margin-top:8px">You should be able to name the flute by looking at a sheet edge. Figures are typical US values; your plant's specs win.</p>
+    <div class="scroll" style="margin-top:14px">
+      <table class="stack">
+        <thead><tr><th>Flute</th><th>Height (about)</th><th>Flutes per foot</th><th>Take-up factor</th><th>Used for</th></tr></thead>
+        <tbody id="flutebody"></tbody>
+      </table>
+    </div>
+    <div class="two" style="margin-top:22px">
+      <div>
+        <h3>Common grades</h3>
+        <ul class="l">
+          <li><b>32 ECT</b>: the everyday single-wall shipping box (Edge Crush Test, pounds per inch).</li>
+          <li><b>44 ECT</b> and <b>48 ECT</b>: heavier single wall, or light double wall.</li>
+          <li><b>200# Mullen</b>: burst-strength rating; the box certificate says Mullen or ECT, not both.</li>
+          <li><b>Double wall (BC, EB)</b>: two mediums, three liners, for heavy or stacked loads.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Paper on the roll tag</h3>
+        <ul class="l">
+          <li><b>Basis weight</b>: pounds per 1,000 sq ft. Liner often 26#, 33#, 42#, 69#; medium 23# to 36#.</li>
+          <li><b>Kraft vs. recycled</b>: virgin kraft is stronger per pound; recycled (test liner) is cheaper.</li>
+          <li><b>Width</b>: the roll is chosen so orders fit across it with as little trim as possible.</li>
+          <li><b>White top / mottled</b>: bleached outer liner for printed boxes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ref" id="defects">
+  <div class="in">
+    <h2>Board defects: what you see and who fixes it</h2>
+    <p style="max-width:70ch;margin-top:8px">Most defects show up at the stacker but start in the wet end. Knowing which is which is the fastest way to earn the next job.</p>
+    <div class="scroll" style="margin-top:14px">
+      <table class="stack">
+        <thead><tr><th>Defect</th><th>What it looks like</th><th>Common causes</th><th>Fixed at</th></tr></thead>
+        <tbody id="defbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="up">
+  <div class="in">
+    <h2>How people actually move up</h2>
+    <div class="tips" id="tips"></div>
+  </div>
+</section>
+
+<section class="band ref" id="words">
+  <div class="in">
+    <h2>Plant words</h2>
+    <label for="gq" style="display:block;margin:10px 0 6px;font-weight:600">Search the glossary</label>
+    <input type="search" id="gq" placeholder="Try warp, splice, ECT" autocomplete="off">
+    <dl class="gl" id="gl"></dl>
+    <p class="note" id="glnone" hidden>No match. Try a shorter word.</p>
+  </div>
+</section>
+
+<footer class="band"><div class="in">
+  <p>Job titles, crew sizes and the order of the ladder differ from plant to plant and between union and non-union shops. Use this as a study guide; your trainer, safety rules and plant procedures always come first. Progress is saved only in this browser.</p>
+</div></footer>
+
+<script>
+{
+const P = [
+{id:"helper",rung:1,area:"Dry end",title:"Stacker Helper",aka:"Also called tail-off, offbearer, take-off or utility",
+sum:"The entry job. You work at the very end of the corrugator where finished sheets come out of the stacker. You keep stacks moving, square, counted and tagged, pull samples, clear scrap and jams, and learn how the whole line fits together by watching what comes out of it.",
+works:["Stacker discharge and roller conveyors","Load tags, labels, pallets and slip sheets","Tape measure and sample sheets","Strapping or banding machine","Scrap (hog) conveyor and cull carts","E-stops and pull cords along the dry end"],
+shift:[["Start of shift","Put on your PPE: safety glasses, hearing protection, steel toes, cut-resistant gloves, hi-vis. Read the lineup board or schedule so you know what orders are coming. Stock tags, pallets and strapping. Make sure scrap chutes are clear."],
+["While running","Take stacks off the discharge, square them up and look them over. Tag each load with order number, size and count. Pull sample sheets from each order for quality checks. Throw bad sheets to scrap and tell the stacker operator why. Keep the aisle clear for forklifts."],
+["Order change","Watch for the change gap. Keep the last stack of the old order and the first of the new one apart. Check the first sheets of a new order against the ticket: size, flute, scores."],
+["End of shift","Sweep and clear scrap, report counts and any bad loads, and pass notes to the next helper."]],
+qual:["Warp: sheets bowed or twisted so the stack leans or rocks","Crushed flutes: board feels soft or thin at the edges","Wrong size: measure length and width against the ticket","Bad scores: cracked or missing fold lines","Mixed orders in one stack, the costliest mistake at the dry end"],
+safe:["Forklift and clamp traffic is the biggest danger at the dry end. Make eye contact before crossing.","Never reach into the stacker, under a raised stack or onto a moving conveyor. An e-stop is not a lockout.","Lock out and tag out (LOTO) before clearing any jam, and try to start the machine to verify zero energy.","Cut strapping from the side; it springs back.","Lift with your legs; board bundles are heavier than they look."],
+skills:["Read an order ticket: customer, flute, grade, sheet size, count","Name the flute (A, B, C, E, BC) by looking at the sheet edge","Measure a sheet and spot when it is out of size","Spot warp, crush, poor bond and bad scores on a stack","Tag and count loads with no mistakes","Know where every e-stop and pull cord at the dry end is","Explain lockout/tagout and which machines you are authorized to lock","Keep a whole order change clean, with no mixed stacks"],
+next:{to:"stacker",show:["Show up every shift and on time; reliability is the first thing leads notice.","Learn the stacker panel by watching, and ask to run it while the operator takes breaks.","Bring bad sheets to the operator with a guess at the cause, not only the complaint."],time:"Often a few weeks to a few months."},
+quiz:[{q:"Sheets come off curled so the stack rocks instead of lying flat. What is that called?",a:["Washboard","Warp","Delamination","Score crack"],c:1,why:"Warp means the sheet will not lie flat. It is almost always a moisture or heat imbalance in the wet end."},
+{q:"A sheet is jammed inside the stacker. What do you do before reaching in?",a:["Hit the e-stop and reach in fast","Lock out and tag out, then verify zero energy","Ask the operator to slow the line","Use a board to push it free while running"],c:1,why:"An e-stop can be reset by someone else. Only your own lock protects you."},
+{q:"What must every load tag show?",a:["Your name and shift","Order number, sheet size and count","Line speed","The paper mill"],c:1,why:"Converting and shipping find and run the load by its order, size and count."}]},
+
+{id:"stacker",rung:2,area:"Dry end",title:"Stacker Operator",aka:"Also called downstacker operator or dry-end stacker",
+sum:"You run the stacker, the machine that catches the sheets after the knife cuts them. It overlaps (shingles) the sheets on belts, stops them against a backstop, builds stacks to the right height or count, and sends them out. On a two-knife line you handle two orders at once on an upper and lower level. You are the first person to see whether the board is good.",
+works:["Stacker control panel or touch screen","Backstop (sheet stop) and side tampers or joggers","Shingling belts and their speed overlap","Stack count and stack height settings","Lift table and stack transfer","Reject gate for dumping bad sheets"],
+shift:[["Start of shift","Walk the stacker for loose guards, belt wear and debris. Check that the stack settings match the order on the knife screen. Test e-stops if your plant requires it."],
+["While running","Keep the shingle even and the stacks square. Adjust the backstop and tampers when sheets slap or ride over. Dump bad board through the reject gate. Watch sheet length and tell the knife operator the moment it drifts."],
+["Order change","Most modern stackers take the new size from the schedule, but you verify it: backstop position, tamper width, count and the lane split for multiple outs. Watch the first stacks of the new order closely."],
+["End of shift","Clean dust and scrap from belts and sensors, log jams and downtime, and pass on any problem with the machine."]],
+qual:["Square, straight stacks with true counts","Sheet length in tolerance (many plants hold about 1/16 in or 1.5 mm)","Crushed or dog-eared edges from tampers set too tight","Warp that makes sheets jam: report it to the wet end","Mixed orders: you are the last line of defense"],
+safe:["The lift table and stack transfer have crush points; never stand under a raised stack.","Light curtains and interlocks are there for you. Never bypass or tape over them.","Lock out before clearing jams or adjusting the backstop by hand.","Fast belts grab gloves and sleeves; keep loose clothing tucked."],
+skills:["Set backstop and tampers for a new sheet length and width","Set count and stack height from the ticket","Run a two-knife stacker with two orders, upper and lower","Fix a shingle that rides up or jams","Use the reject gate without mixing good and bad board","Spot sheet length drifting and tell the knife operator","Tell a stacker problem from a wet-end board problem","Do the stacker's daily cleaning and checks"],
+next:{to:"rollstand",show:["Run the stacker a whole shift, order changes included, without help.","Learn which defects start in the wet end and say so on the radio.","Start asking the roll stand operator to teach you splice prep on slow nights."],time:"Commonly six months to a year in this seat."},
+quiz:[{q:"Sheets keep slamming into the backstop and riding over it. Where do you look first?",a:["Lower the stack count","Backstop position and shingle (belt) speed","Raise the steam pressure","Change flute"],c:1,why:"Riding over is usually too little overlap or a backstop that is out of position for the sheet length."},
+{q:"On a two-knife corrugator, what does the stacker do?",a:["Stacks one order twice as fast","Stacks two different orders at once, on two levels","Cuts the sheets a second time","Glues two sheets together"],c:1,why:"A duplex (two-knife) line runs two orders side by side, cut by separate knives and stacked on upper and lower levels."},
+{q:"You notice sheets getting longer through an order. Who hears about it first?",a:["The plant manager","The knife (dry end) operator","The starch maker","Shipping"],c:1,why:"Sheet length is set by the cut-off knife. Catching drift early saves the order."}]},
+
+{id:"rollstand",rung:3,area:"Wet end",title:"Roll Stand / Splicer Operator",aka:"Also called roll tender, roll stand helper or back tender",
+sum:"Your first wet-end job. You keep paper feeding the line. You stage the right rolls of liner and medium on the roll stands, prepare splices, and watch the automatic splicer join each new roll to the running web at full speed so the line never stops. You also track how much paper is used and what is left on each roll.",
+works:["Mill roll stands (shafted or shaftless) and their arms","Automatic splicer: splice heads, knives, tape","Brake and web tension controls","Web guides","Roll tags and the inventory scanner","Clamp truck delivery lane"],
+shift:[["Start of shift","Check the schedule for every grade and width coming up. Make sure the right rolls are staged next to each stand. Look over the splicer, tape supply and knives."],
+["While running","Load the next roll before the running one gets low. Strip damaged outer wraps and trim the roll's leading edge square. Lay the splice tape the way your splicer needs it. Watch each splice go through. Set brake tension so the web runs flat without wrinkles."],
+["Grade change","When the schedule changes paper weight or width, the new roll must be ready on the idle side. A wrong grade spliced in can ruin the whole order."],
+["End of shift","Record butt rolls and partial rolls, weigh or measure them back to inventory, and tidy the stands."]],
+qual:["Right basis weight and width for the order","Wet, crushed or out-of-round rolls (they cause warp and web breaks)","Clean, square splices that do not break or leave a bump","Wrinkles from tension that is too low or uneven","Moisture difference between rolls, an early cause of warp"],
+safe:["Paper rolls weigh thousands of pounds. Never stand where a roll could roll or fall.","Keep hands clear of roll stand arms, chucks and the splicer heads; they move without warning.","Splicer knives and tape knives are razor sharp.","Lock out the stand before working on chucks, brakes or the splicer.","Watch for clamp trucks delivering rolls."],
+skills:["Read a roll tag: grade, basis weight, width, mill, roll number","Match every roll to the schedule before it is spliced","Prep a splice: strip, trim and tape for your splicer","Load and unload a roll on the stand safely","Set and adjust brake tension","Recover from a failed splice or web break","Record butt rolls and weigh-backs correctly","Reject a damaged or wet roll and say why"],
+next:{to:"singlefacer",show:["Run the splicers without a missed splice for weeks at a time.","Learn why tension and roll moisture show up later as warp.","Watch the single facer operator set glue gaps and preheater wraps, and ask why."],time:"Often several months to a year."},
+quiz:[{q:"The order calls for 42# liner and the roll tag says 33#. What do you do?",a:["Splice it in; nobody will notice","Stop, do not splice, get the right roll and tell the lead","Splice it and lower the speed","Write it on the load tag"],c:1,why:"Wrong basis weight means the board will not meet its strength rating."},
+{q:"What is the splicer for?",a:["Cutting sheets to length","Joining a new roll to the running web without stopping the line","Applying starch","Making scores"],c:1,why:"Automatic splicers let a corrugator run for hours across many rolls without stopping."},
+{q:"Why strip the damaged outer wraps off a roll?",a:["It makes the roll lighter","Torn or crushed paper can break the web or cause defects","The tag is under them","It is only for looks"],c:1,why:"Damaged wraps are a common cause of web breaks and failed splices."}]},
+
+{id:"singlefacer",rung:4,area:"Wet end",title:"Single Facer Operator",aka:"Also called single facer or SF operator",
+sum:"The heart of the wet end. The single facer heats the medium, presses it between hot corrugating rolls to form flutes, puts starch on the flute tips and presses on a liner. The result is single-face web, which climbs up to the bridge. You control heat, moisture, glue and pressure so the bond is strong and the flutes are even. A double-wall line has two single facers, often one B and one C flute.",
+works:["Preheaters with adjustable wrap arms for liner and medium","Steam shower or preconditioner for the medium","Corrugating rolls (often a quick-change cassette)","Glue roll and metering (doctor) roll: the glue gap","Pressure roll or pressure belt","Bridge brake and web guides"],
+shift:[["Start of shift","Check steam, roll temperatures and starch level and viscosity. Look at the bond from the last shift's samples. Make sure the right flute is in."],
+["While running","Pull single-face samples and tear them to check the bond. Adjust the glue gap, preheater wraps and steam to the paper and speed. Keep the right amount of web on the bridge. Watch for high-lows and cracked medium."],
+["Changes","Grade changes mean new wraps and glue settings. A flute change on a cassette machine means swapping roll sets. Speed changes mean re-checking glue and heat."],
+["End of shift","Clean glue pans and rolls on downtime, log settings that worked, and pass on any bond or warp trend."]],
+qual:["Bond: torn samples should show paper fiber on the starch line, not clean glue","High-lows: flutes not all the same height","Fractured medium: cracks along flute tips from dry or brittle paper","Washboard: liner sinking between flutes, often too much glue or heat","Glue lines too heavy, which adds water and causes warp"],
+safe:["Corrugating rolls and the pressure roll form a deadly nip. Never thread or wipe near a turning nip.","Rolls and preheaters run around 350°F (about 175°C). Steam lines and leaks can scald.","Starch contains caustic soda. Wear eye protection near pans and lines.","Lock out before roll changes, cleaning or clearing a wrap."],
+skills:["Tear-test single-face and judge the bond","Set the glue gap for the paper and speed","Use preheater wrap arms to add or take away heat","Explain starch gel point and viscosity in plain words","Spot high-lows, fractured medium and washboard","Thread the single facer after a web break","Do a flute or cassette change (if your machine has one)","Keep bridge tension and web amount steady"],
+next:{to:"doublebacker",show:["Get bond and warp right on your own across grade and speed changes.","Learn how your settings show up at the double backer and stacker.","Help the double backer operator during breaks and changes."],time:"Commonly one to two years."},
+quiz:[{q:"You tear a sample and see clean, shiny starch with no paper fiber. What does that mean?",a:["Perfect bond","Weak or 'green' bond: the starch did not fully gel","Too much moisture in the liner","The flute is wrong"],c:1,why:"Good bond tears paper fiber. Clean starch points to heat, glue gap, starch or speed."},
+{q:"Putting more wrap on a preheater does what?",a:["Cools the paper","Adds heat and drives out moisture","Adds starch","Changes the flute"],c:1,why:"More paper contact with the hot drum means more heat. It is a main tool for bond and warp."},
+{q:"Too much glue on the single facer often causes:",a:["Washboard and warp","Wrong sheet length","Mixed orders","Dull slitters"],c:0,why:"Extra starch brings extra water, which pulls the liner and curls the board."}]},
+
+{id:"doublebacker",rung:5,area:"Wet end",title:"Glue Machine / Double Backer Operator",aka:"Also called double facer, hot plate or bridge and glue operator",
+sum:"You take the single-face web off the bridge, run it through the glue machine, which puts starch on the open flute tips, and meet it with the last liner at the double backer. The board then travels over long steam-heated hot plates under a belt that cures the bond and dries it before the dry end. With the single facer, you own warp: board that comes off flat is board the dry end can run.",
+works:["Bridge and its brakes","Preconditioners and liner preheater wraps","Glue machine: glue roll, metering roll, rider or contact bar","Hot plates (steam chests) with heat zones","Belt plus ballast rollers, shoes or air pressure","Cooling or traction section"],
+shift:[["Start of shift","Check hot plate temperatures and steam traps, glue pan level, and belt tracking. Look at warp and bond from the last stacks."],
+["While running","Pull double-backer bond samples. Read warp at the stacker and correct it with wraps, hot plate zones and glue. Watch caliper so the board is not crushed. Keep web on the bridge even with the single facer."],
+["Changes","On grade, flute or speed changes, reset glue gaps, wraps and pressure before the new board reaches the knife."],
+["End of shift","Clean glue rolls, note what fixed warp on each grade, and report belt or steam problems."]],
+qual:["Warp up, down, S-shaped or twisted","Double-backer liner not bonded: blisters or loose liner","Crushed board (low caliper) from too much pressure","Washboard on the outside liner","Edges not glued (loose edges)"],
+safe:["Hot plates and steam are scald and burn hazards.","Belts and rolls form nips; never reach into a moving belt.","Use fall protection and guarded walkways on the bridge.","Starch is caustic; protect your eyes.","Lock out before glue roll or belt work."],
+skills:["Set glue gaps for flute, paper and speed","Adjust the rider or contact bar","Fix warp using wraps, hot plate zones and glue together","Tell up warp from down warp and which liner to adjust","Judge double-backer bond from a sample","Keep caliper in spec (avoid crushing)","Handle a web break on the bridge safely","Coordinate speed with the single facer and knife"],
+next:{to:"knife",show:["Control warp well enough that the stacker rarely complains.","Learn the knife screen: ups, trim, scores and order changes.","Cover the knife during breaks."],time:"Often one to two years."},
+quiz:[{q:"What do the hot plates in the double backer do?",a:["Cut the board","Cure the starch bond and dry the board","Print the board","Form the flutes"],c:1,why:"Starch needs heat to gel and the board needs drying before it is cut."},
+{q:"Board comes off thin and soft, below caliper. A likely cause?",a:["Too much ballast or belt pressure","Too little glue on the single facer","Dull knife","Wrong load tag"],c:0,why:"Too much pressure crushes flutes and costs the board its strength."},
+{q:"The glue machine puts starch on:",a:["Both liners","The open flute tips of the single-face web","The scores","The outside of the box"],c:1,why:"It glues the exposed flute tips so the last liner can stick."}]},
+
+{id:"knife",rung:6,area:"Dry end",title:"Knife Room / Dry End Operator",aka:"Also called knife operator, knife man or dry end operator",
+sum:"You run the dry end from the control station, which many plants call the knife room. The slitter-scorer cuts the moving board into lanes and presses score lines where the box will fold. The cut-off knife cuts each lane to length. You load and check every order, make order changes on the fly with little waste, hold sheet size in tolerance, and often set the line speed for the whole corrugator.",
+works:["Dry-end control screen and the production schedule","Slitter-scorer, usually two stations so the next order can be pre-set","Slitter blades and score heads","Cut-off knife (single or two-knife)","Trim removal duct","Order change and waste counters"],
+shift:[["Start of shift","Review the schedule: widths, lengths, scores, counts, ups and trim. Check blade condition and that the trim system pulls. Check the first sheets with quality."],
+["While running","Watch sheet length and width, score positions and slit quality. Set or approve line speed. Tell the wet end about grade changes coming. Keep waste and trim low."],
+["Order change","Pre-set the idle slitter-scorer, confirm it against the ticket, and make the change. Check the first sheets of the new order with a tape: size and score positions."],
+["End of shift","Record footage, waste and downtime. Note blades that need changing and any order that ran short."]],
+qual:["Sheet length and width in tolerance","Score position and depth: too deep cracks, too shallow will not fold","Clean slits, not fuzzy or torn (dull blades)","Square sheets (no skew)","Right count, with no short orders"],
+safe:["Slitter blades and cut-off knives are extremely sharp. Lock out and wear cut gloves for any blade work.","The trim duct can pull in hands and clothing.","Keep guards closed; the knife turns at line speed.","Never reach toward the slitter-scorer while the line is moving."],
+skills:["Read a schedule: width, length, scores, ups and trim","Check score positions with a tape against the ticket","Know score types and how flute changes score allowances","Make an order change with minimal waste","Hold sheet length and fix knife length errors","Change and set slitter blades safely","Enter and edit orders in the control system","Run a two-knife setup with two orders at once"],
+next:{to:"lead",show:["Run every position on the line, not just the knife.","Keep waste and order-change times among the best in the plant.","Start leading: help train, and call problems early on the radio."],time:"Commonly one to three years."},
+quiz:[{q:"What does a score do?",a:["Makes a fold line for the box flap","Cuts the sheet","Prints a logo","Glues the flaps"],c:0,why:"Scores are pressed lines that let the board bend cleanly into flaps."},
+{q:"Every sheet in an order is 1/8 in long. What do you check first?",a:["Starch viscosity","Knife length setting and its feedback","Roll stand brakes","Load tags"],c:1,why:"Sheet length belongs to the cut-off knife's setting and registration."},
+{q:"An order runs 3 ups (outs). What does that mean?",a:["Three orders at once","Three sheets cut side by side across the web","Three stacks per pallet","Three scores per sheet"],c:1,why:"Ups or outs are how many sheets fit across the board width; leftover is trim."}]},
+
+{id:"lead",rung:7,area:"Corrugator",title:"Lead Corrugator Operator",aka:"Also called head operator, first hand or corrugator lead",
+sum:"You run the whole corrugator and its crew for the shift. You decide when to slow down or push, solve bond and warp problems from wet end to dry end, train new people, cover breaks, work with quality, maintenance and scheduling, and own the line's safety, output and waste.",
+works:["Every station on the line","Production reports: footage, MSF, waste, downtime","Schedule and upcoming orders","Quality test results (ECT, caliper, bond, warp)","Maintenance work orders"],
+shift:[["Start of shift","Hear the hand-off from the last lead. Run a short safety huddle and give out positions. Check the schedule for hard orders."],
+["While running","Move along the line solving problems before they become downtime. Approve first-sheet checks. Talk to scheduling about order sequence and to maintenance about breakdowns."],
+["Problems","Lead web breaks, wrecks and long changeovers. Decide when to stop the line and who does what, with lockout in place."],
+["End of shift","Write the production and downtime report and hand off to the next lead in person."]],
+qual:["Every defect on this page, and how fixes at one station affect the others","Combined board specs: ECT, Mullen, caliper","Waste percent and its causes","Repeat problems that need maintenance or engineering"],
+safe:["You set the tone: stop unsafe work every time, without blame.","Run lockout for group work and web wrecks.","Make sure new people are never left alone on a station before training is signed off."],
+skills:["Run every position on the corrugator","Troubleshoot bond and warp from wet end to dry end","Read and explain footage, MSF, waste percent and uptime","Lead a safety huddle and a group lockout","Train a new hire to sign-off","Write clear production and downtime reports","Work with maintenance, quality and scheduling","Explain how paper choice affects ECT and caliper"],
+next:{to:"supervisor",show:["Lead without raising your voice; people follow leads they trust.","Learn the computer side: reports, the ERP system and spreadsheets.","Ask to fill in when the supervisor is out."],time:"Varies widely; often several years."},
+quiz:[{q:"Warp is bad and getting worse. What is the best first move?",a:["Speed up","Look at the board, then adjust wet-end heat and glue with the SF and DB operators","Change all the paper","Shut down for the shift"],c:1,why:"Warp is a moisture balance problem. Work it together at the wet end."},
+{q:"What does MSF mean?",a:["Thousand square feet of board","Machine speed factor","Medium strength factor","Main steam feed"],c:0,why:"Corrugated output and prices are often counted in MSF, a thousand square feet."},
+{q:"Two people need to clear a web wreck. How should lockout work?",a:["One lock for both","Each person puts on their own lock","No lock if the line is stopped","Only the lead locks"],c:1,why:"Everyone working inside the hazard puts on their own lock, often on a group lockbox."}]},
+
+{id:"supervisor",rung:8,area:"Management",title:"Shift Supervisor",aka:"Also called production supervisor or corrugator supervisor",
+sum:"You lead the people on a shift, often the corrugator and converting both. You handle staffing, attendance, safety incidents, quality holds and getting the schedule out the door. Less wrench time, more people time.",
+works:["Staffing board and attendance","Safety incident and near-miss reports","Production and waste numbers","ERP or plant system","The union contract, where there is one"],
+shift:[["Start of shift","Check staffing and fill holes. Meet the leads. Review safety items and hot orders."],["During the shift","Walk the floor, remove roadblocks, handle people issues, approve overtime, and coordinate with shipping and customer service."],["Incidents","Respond to injuries and near misses, investigate root cause, and follow through on fixes."],["End of shift","Report output, waste, safety and staffing, and plan the next shift."]],
+qual:["Quality holds and customer complaints","Trends across shifts, not just one bad order"],
+safe:["Investigate every incident and near miss and close the loop.","Know OSHA basics and your plant's written programs (LOTO, forklifts, hearing)."],
+skills:["Plan staffing and cover call-offs","Run a fair, consistent attendance and discipline process","Investigate incidents with root cause (5 Whys)","Read the schedule and spot bottlenecks","Use spreadsheets and the plant system","Coach and give feedback","Work within the labor contract (if union)","Present shift numbers clearly"],
+next:{to:"manager",show:["Hit safety, output and waste numbers over many months.","Lead an improvement project from start to finish.","Learn budgets and labor cost."],time:"Often several years."},
+quiz:[]},
+
+{id:"manager",rung:9,area:"Management",title:"Production Manager / Superintendent",aka:"Also called operations manager",
+sum:"You run production across all shifts. You own budgets, labor, waste and uptime targets, capital projects, continuous improvement, and the supervisors themselves.",
+works:["Budgets and labor reports","Key numbers: uptime, waste, cost per MSF, on-time delivery","Capital requests","Improvement programs such as lean and SMED"],
+shift:[["Weekly","Review numbers with supervisors, set priorities, plan maintenance downtime."],["Monthly","Budget review, capital planning, hiring and promotions."]],
+qual:["Plant-wide quality systems and customer audits"],safe:["Own the safety program and culture across shifts."],
+skills:["Build and manage a department budget","Lead supervisors","Run improvement projects (lean, SMED, TPM)","Plan maintenance and capital work","Work with sales and scheduling on capacity"],
+next:{to:"plantmgr",show:["Show results across the whole plant, not one shift.","Learn sales, customers and the money side of the business."],time:"Varies."},quiz:[]},
+
+{id:"plantmgr",rung:10,area:"Management",title:"Plant Manager",aka:"Also called general manager",
+sum:"You run the whole box plant as a business: safety, people, customers, profit and loss, and the relationship with the parent company. Many plant managers started on the stacker.",
+works:["Plant P&L","Customers and sales team","Corporate leadership","Community and regulators"],
+shift:[["Ongoing","Set the plant's direction, keep it safe and profitable, grow the people under you."]],
+qual:["Customer satisfaction and claims"],safe:["Safety is the first line of every meeting."],
+skills:["Read and manage a P&L","Lead managers","Win and keep customers","Plan capital and growth"],
+next:null,quiz:[]},
+
+{id:"starch",side:true,area:"Side path",title:"Starch Kitchen",aka:"Also called starch maker or glue maker",
+sum:"Makes the adhesive. Mixes water, starch, caustic soda and borax in set batches, checks viscosity and gel point, and pumps it to the single facers and glue machine. Bad starch shows up as bad bond everywhere.",
+works:["Mixers and storage tanks","Viscosity cup (such as Stein-Hall or Lory)","Gel point tester and thermometer","Chemical feeds: caustic, borax, resins"],
+shift:[["Running","Make batches to recipe, test viscosity and gel temp, keep tanks topped, log every batch."]],
+qual:["Viscosity in range","Gel temperature in range","No lumps or skins"],
+safe:["Caustic soda burns eyes and skin: goggles, face shield, gloves.","Know the eyewash and safety shower locations."],
+skills:["Make a batch to recipe","Test viscosity and gel point","Adjust a batch that is out of spec","Handle caustic safely"],next:null,quiz:[]},
+
+{id:"clamp",side:true,area:"Side path",title:"Clamp Truck Driver",aka:"Also called roll handler",
+sum:"Moves paper rolls from the warehouse to the roll stands with a clamp truck, keeps roll inventory organized, and takes away butt rolls. A good path into the wet end.",
+works:["Clamp truck","Roll warehouse and inventory scanner"],shift:[["Running","Stage rolls ahead of the schedule, rotate stock, report damaged rolls."]],
+qual:["Clamp pressure set so rolls are not crushed out of round"],safe:["Certified operation only; pedestrians first.","Never stack rolls beyond the plant's limit."],
+skills:["Pass forklift and clamp certification","Stage rolls ahead of the schedule","Spot roll damage","Keep inventory accurate"],next:null,quiz:[]},
+
+{id:"qc",side:true,area:"Side path",title:"Quality Technician",aka:"Also called QC tech or lab tech",
+sum:"Tests board and boxes: ECT, burst, caliper, bond (pin adhesion), moisture and warp. Signs off first sheets, puts bad loads on hold and tracks trends.",
+works:["Crush tester (ECT)","Burst tester","Caliper gauge","Moisture meter"],shift:[["Running","Test samples from each order, log results, release or hold loads."]],
+qual:["Board meets the grade on the certificate"],safe:["Lab equipment pinch points"],
+skills:["Run ECT, burst and caliper tests","Read results against spec","Put a load on hold correctly"],next:null,quiz:[]},
+
+{id:"maint",side:true,area:"Side path",title:"Maintenance Technician",aka:"Mechanical or electrical",
+sum:"Keeps the corrugator running: bearings, belts, steam, hydraulics, drives and controls. Many operators move into maintenance through apprenticeships.",
+works:["Hand and power tools","Drives, PLCs and sensors","Steam systems"],shift:[["Running","Preventive maintenance, breakdown repair, parts and work orders."]],
+qual:["Machine condition that keeps board in spec"],safe:["Lockout is daily work; know every energy source."],
+skills:["Read prints and schematics","Troubleshoot steam and drives","Work safely under lockout"],next:null,quiz:[]},
+
+{id:"ffg",side:true,area:"Side path",title:"Flexo Folder-Gluer Operator",aka:"Converting department",
+sum:"Converting turns corrugator sheets into boxes. The flexo folder-gluer prints, slots, folds and glues regular slotted boxes in one pass. Operators set print plates, ink, slotting heads and the folder.",
+works:["Print stations, plates, anilox rolls and ink","Slotter heads","Folder and glue section","Counter-ejector"],shift:[["Running","Set up each order, check print and box size, keep the machine fed."]],
+qual:["Print registration","Box size and gap","Glue joint"],safe:["Feed section and slotter knives","Lockout for plate changes"],
+skills:["Mount plates and set ink","Set slotter heads","Check box dimensions and joint"],next:null,quiz:[]},
+
+{id:"die",side:true,area:"Side path",title:"Die Cutter Operator",aka:"Rotary or flatbed",
+sum:"Cuts shaped boxes, trays and displays with a steel-rule die, on a rotary or flatbed press. Setup and makeready take skill and patience.",
+works:["Rotary or flatbed die cutter","Steel-rule dies and anvils","Stripping tools"],shift:[["Running","Set dies, make ready, run, strip and stack."]],
+qual:["Cut quality and nicks","Scores that fold right"],safe:["Dies are sharp; lockout for every die change"],
+skills:["Mount and set a die","Make ready for clean cuts","Spot die wear"],next:null,quiz:[]},
+
+{id:"sched",side:true,area:"Side path",title:"Scheduler",aka:"Production planning",
+sum:"Builds the corrugator and converting schedules: picks which orders run together across the roll width to keep trim low, groups grades, and balances due dates.",
+works:["Scheduling and trim software","Order book","Paper inventory"],shift:[["Daily","Build tomorrow's lineup, adjust for breakdowns and rush orders."]],
+qual:["Low trim and few grade changes"],safe:["Plan changeovers the crew can run safely"],
+skills:["Understand trim and roll widths","Group orders by grade and flute","Talk with the floor and sales"],next:null,quiz:[]}
+];
+
+const STATIONS=[
+{pos:"rollstand",x:12,y:120,w:150,h:150,lx:88,ly:292,label:"Roll stands + splicer"},
+{pos:"starch",x:170,y:14,w:120,h:78,lx:230,ly:58,label:"Starch kitchen",inside:true},
+{pos:"singlefacer",x:170,y:120,w:140,h:150,lx:240,ly:316,label:"Single facer"},
+{pos:"doublebacker",x:318,y:44,w:242,h:226,lx:430,ly:292,label:"Bridge + liner stand"},
+{pos:"doublebacker",x:562,y:120,w:270,h:150,lx:690,ly:316,label:"Glue machine + double backer"},
+{pos:"knife",x:836,y:46,w:118,h:224,lx:895,ly:292,label:"Slitter-scorer + knife"},
+{pos:"stacker",x:958,y:120,w:154,h:150,lx:1040,ly:316,label:"Stacker"},
+{pos:"clamp",x:12,y:14,w:150,h:78,lx:88,ly:78,label:"Clamp truck",inside:true}
+];
+
+const FLUTES=[["A","3/16 in (4.8 mm)","about 33","about 1.56","Cushioning, stacking strength"],["C","5/32 in (4 mm)","about 39","about 1.48","The common shipping box"],["B","1/8 in (3.2 mm)","about 47","about 1.42","Good crush, prints and die cuts well"],["E","1/16 in (1.6 mm)","about 90","about 1.27","Retail boxes, fine print"],["F","1/32 in (0.8 mm)","about 125","about 1.2","Small folding-carton style boxes"],["BC","about 1/4 in (6.5 mm)","B + C","two mediums","Double wall for heavy loads"]];
+
+const DEFECTS=[["Warp","Sheets curl up, down, in an S, or twist","Moisture or heat imbalance between liners; uneven glue; wet rolls","Single facer and double backer"],
+["Weak bond / delamination","Liner peels off clean with little fiber","Starch not gelled: low heat, too fast, glue gap, bad starch","Single facer, double backer, starch kitchen"],
+["Washboard","Liner sinks between flutes, ridged look","Too much glue or heat, light liner","Single facer and double backer"],
+["High-lows","Flutes of uneven height","Worn rolls, uneven pressure, tension","Single facer"],
+["Crushed board","Low caliper, soft feel","Too much ballast or belt pressure, pull rolls, handling","Double backer, dry end"],
+["Fractured medium","Cracks along flute tips","Dry, brittle medium; too much heat","Single facer"],
+["Score cracking","Liner splits on the fold","Scores too deep, dry board, wrong score type","Knife room"],
+["Fuzzy or torn slits","Rough lane edges","Dull or misset slitter blades","Knife room"],
+["Sheet out of size","Long, short or skewed sheets","Knife length setting, slipping board, web guide","Knife room and stacker"],
+["Leaning or messy stacks","Stacks out of square, jams","Warp, backstop or tamper settings","Stacker (and wet end if warp)"]];
+
+const FLOW=[["Roll stands and splicers","Rolls of liner and medium feed in; splicers join new rolls at speed."],["Preheaters","Hot drums with wrap arms warm and dry the paper."],["Single facer","Medium is fluted between hot rolls, glued and pressed to a liner."],["Bridge","Single-face web waits in loose folds so the two ends can run at different moments."],["Glue machine","Starch goes on the open flute tips."],["Double backer","The last liner is added; hot plates cure and dry the board."],["Slitter-scorer","Board is cut into lanes and scored for folding."],["Cut-off knife","Lanes are cut to sheet length."],["Stacker","Sheets are counted, stacked and sent to converting or shipping."]];
+
+const TIPS=[["Learn the job above you","Ask to cover breaks. Most promotions go to the person who can already run the spot."],["Know how bidding works","Many plants post openings and fill by seniority, a qualification test, or both. Ask HR how your plant does it."],["Keep a notebook","Write down settings that fixed a problem on each grade. Operators who remember win trust fast."],["Talk in causes","'Warp is up, looks like too much heat on the top liner' beats 'board is bad'."],["Be the safe one","Leads and supervisors are picked from people who never cut corners on lockout."],["Get certified","Forklift, clamp truck, first aid and any plant sign-offs all count when you bid."]];
+
+const GL=[["Basis weight","Weight of paper in pounds per 1,000 square feet."],["Bridge","Overhead conveyor that holds single-face web in loose folds between the single facer and glue machine."],["Butt roll","What is left of a roll after it is spliced out."],["Caliper","Board thickness."],["Clamp truck","Lift truck with pads that squeeze paper rolls."],["Combined board","Finished corrugated board: liners and medium glued together."],["Corrugating rolls","Heated, toothed rolls that form flutes in the medium."],["Double backer","Section where the last liner is glued on and the board is cured over hot plates. Also double facer."],["Double wall","Board with two mediums and three liners."],["ECT","Edge Crush Test, board strength in pounds per inch."],["Flute","One wave of the medium; also the size (A, B, C, E, F)."],["Gel point","Temperature where starch turns from liquid to glue."],["Glue gap","Space between glue and metering rolls; sets how much starch goes on."],["Hot plates","Steam-heated plates that cure and dry board in the double backer."],["Knife","Rotary cut-off knife that cuts board to length; the knife room is its control station."],["Liner","Flat paper facing on the outside of the board."],["LOTO","Lockout/tagout: isolating energy with your own lock before working on a machine."],["Medium","Paper that is fluted into the wavy middle layer."],["MSF","Thousand square feet of board."],["Mullen","Burst strength test of board, in pounds per square inch."],["Order change","Switch from one order's size or scores to the next while running."],["Preheater","Hot drum that warms paper; the wrap arm sets how much it touches."],["Score","Pressed line that lets board fold."],["Single face","Medium glued to one liner."],["Single facer","Machine that makes single-face web."],["Slitter-scorer","Dry-end machine that cuts board into lanes and makes scores."],["Splice","Joint where a new roll is taped to the running web."],["Stacker","Machine that counts and stacks finished sheets."],["Starch","Corn or wheat starch adhesive cooked with caustic and borax."],["Take-up factor","How much more medium than liner is used, due to the flutes."],["Trim","Board cut off the edges and wasted."],["Ups / outs","Number of sheets cut side by side across the web."],["Warp","Board that will not lie flat."],["Washboard","Liner sinking between flutes."],["Web","The continuous sheet of paper or board running through the line."],["Web break","When the web tears and the line must be re-threaded."],["Wet end","The front half of the line: roll stands through double backer."],["Dry end","The back half: slitter-scorer, knife and stacker."]];
+
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const LADDER=P.filter(p=>!p.side).sort((a,b)=>b.rung-a.rung);
+const SIDE=P.filter(p=>p.side);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="corrLadder.v1";
+let st={me:null,done:{},quiz:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st={me:s.me||null,done:s.done||{},quiz:s.quiz||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let sel=null;
+const pct=id=>{const p=byId[id];const d=(st.done[id]||[]).length;return p.skills.length?Math.round(100*d/p.skills.length):0};
+
+function drawLine(){
+  const s=document.getElementById("line");
+  const rolls=(cx,cy)=>`<circle class="roll" cx="${cx}" cy="${cy}" r="28"/><circle class="core" cx="${cx}" cy="${cy}" r="7"/>`;
+  const stand=(cx,cy)=>`<path class="metal" d="M${cx-26} 250 L${cx} ${cy} L${cx+26} 250 Z" opacity=".55"/>`;
+  let festoon="";for(let i=0;i<6;i++){const x=352+i*30;festoon+=`Q${x+7} 120 ${x+15} 82 T${x+30} 82 `}
+  s.innerHTML=`
+  <rect class="zone" x="4" y="104" width="830" height="168" rx="10"/>
+  <rect class="zone" x="836" y="104" width="280" height="168" rx="10"/>
+  <text x="14" y="124" font-size="15">Wet end</text>
+  <text x="846" y="124" font-size="15">Dry end</text>
+  <line x1="4" y1="250" x2="1116" y2="250" stroke="var(--line)" stroke-width="3"/>
+  <path class="pipe" d="M262 92 V146 M262 70 H555 V168"/>
+  ${stand(55,200)}${stand(118,200)}${rolls(55,200)}${rolls(118,200)}
+  <circle class="metal" cx="190" cy="176" r="17"/><circle class="metal" cx="190" cy="214" r="13"/>
+  <circle class="metal" cx="248" cy="166" r="18"/><circle class="metal" cx="248" cy="204" r="18"/><circle class="metal" cx="284" cy="214" r="14"/>
+  <path class="metal" d="M318 250 L340 82 M520 82 L540 250" opacity=".4" style="fill:none;stroke-width:4"/>
+  ${stand(430,212)}<circle class="roll" cx="430" cy="212" r="26"/><circle class="core" cx="430" cy="212" r="7"/>
+  <circle class="metal" cx="490" cy="222" r="14"/>
+  <rect class="metal" x="555" y="168" width="30" height="46" rx="4"/><circle class="core" cx="570" cy="198" r="9"/>
+  <rect x="600" y="186" width="225" height="20" rx="3" style="fill:light-dark(#a33b22,#c7563a)" opacity=".85"/>
+  <rect class="metal" x="600" y="166" width="225" height="12" rx="6"/>
+  <circle class="metal" cx="858" cy="178" r="11"/><circle class="metal" cx="858" cy="214" r="11"/>
+  <circle class="metal" cx="912" cy="196" r="16"/><path d="M912 180 L912 212" stroke="var(--paper)" stroke-width="3"/>
+  <rect x="872" y="64" width="78" height="40" rx="6" fill="var(--ink)"/><text x="911" y="89" font-size="14" text-anchor="middle" style="fill:var(--paper);stroke:none">Knife room</text>
+  <path class="metal" d="M935 198 L1010 214" style="stroke-width:6"/>
+  ${[0,1,2,3,4,5,6].map(i=>`<rect x="1010" y="${236-i*8}" width="84" height="6" fill="${i%2?"var(--kraft2)":"var(--kraft)"}"/>`).join("")}
+  <rect class="metal" x="1004" y="242" width="96" height="8"/>
+  <path class="web" d="M55 172 Q120 140 180 162 L238 186 M118 172 Q160 200 182 214 L280 200"/>
+  <path class="web" d="M282 200 Q310 196 330 160 L345 82 ${festoon} L525 82 Q545 120 552 186"/>
+  <path class="web" d="M430 186 Q470 190 490 208 Q530 236 585 200"/>
+  <path class="web" d="M585 196 L935 196"/>
+  <path class="run" d="M282 200 Q310 196 330 160 L345 82 ${festoon} L525 82 Q545 120 552 186 L585 196 L1004 214"/>
+  ${[["clamp",50,22],["clamp",86,28]].map(([_,x,y])=>`<rect x="${x}" y="${y}" width="34" height="22" rx="3" fill="var(--yel)" stroke="var(--onyel)" stroke-width="1.2"/>`).join("")}
+  <rect x="176" y="30" width="108" height="44" rx="8" fill="none" stroke="var(--kraft)" stroke-width="2"/>
+  ${STATIONS.map((t,i)=>`<g class="st" data-pos="${t.pos}" tabindex="0" role="button" aria-label="${esc(t.label)}: open ${esc(byId[t.pos].title)}">
+    <rect class="hot" x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="10"/>
+    <text x="${t.lx}" y="${t.ly}" font-size="17" text-anchor="middle">${esc(t.label)}</text></g>`).join("")}`;
+  s.querySelectorAll(".st").forEach(g=>{
+    g.addEventListener("click",()=>go(g.dataset.pos,true));
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(g.dataset.pos,true)}});
+  });
+}
+
+function rung(p){
+  const v=pct(p.id);
+  return `<button type="button" class="rung${sel===p.id?" sel":""}" data-pos="${p.id}" aria-current="${sel===p.id}">
+    ${p.side?"":`<span class="n">${p.rung}</span>`}
+    <span><b>${esc(p.title)}${st.me===p.id?'<span class="here">You</span>':""}</b>
+    ${p.side?"":`<small>${esc(p.area)}</small>`}
+    <span class="bar" aria-label="${v}% of skills checked"><i style="width:${v}%"></i></span></span></button>`;
+}
+function drawLadder(){
+  document.getElementById("rails").innerHTML=LADDER.map(rung).join("");
+  document.getElementById("side").innerHTML=SIDE.map(rung).join("");
+  document.querySelectorAll(".rung").forEach(b=>b.addEventListener("click",()=>go(b.dataset.pos,true)));
+  document.querySelectorAll("#line .st").forEach(g=>g.classList.toggle("sel",g.dataset.pos===sel));
+}
+
+function drawSheet(){
+  const p=byId[sel];const done=st.done[p.id]||[];
+  const n=p.next?byId[p.next.to]:null;
+  const qz=p.quiz||[];const ans=st.quiz[p.id]||{};
+  const right=qz.filter((q,i)=>ans[i]===q.c).length;
+  const jumps=[["s-job","The job"],["s-shift","Your shift"],["s-qual","Quality"],["s-safe","Safety"],["s-skills","Skills"],n?["s-next","Moving up"]:null,qz.length?["s-quiz","Quiz"]:null].filter(Boolean);
+  document.getElementById("sheet").innerHTML=`
+  <header><div><h2>${esc(p.title)}</h2><p class="aka">${esc(p.aka)}</p>
+    <div class="chips"><span class="chip">${p.side?"Side path":"Rung "+p.rung+" of 10"}</span><span class="chip">${esc(p.area)}</span><span class="chip">${done.length} of ${p.skills.length} skills</span></div></div>
+    <button type="button" class="me" id="me" aria-pressed="${st.me===p.id}">${st.me===p.id?"This is my job":"Mark as my job"}</button></header>
+  <nav class="jump" aria-label="On this job">${jumps.map(([h,t])=>`<a href="#${h}" data-j="${h}">${t}</a>`).join("")}</nav>
+  <section class="sec" id="s-job"><p class="sum">${esc(p.sum)}</p>
+    <h3 style="margin-top:16px">What you work with</h3><ul class="l">${p.works.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></section>
+  <section class="sec" id="s-shift"><h3>Your shift</h3>${p.shift.map(([h,t])=>`<div class="phase"><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join("")}</section>
+  <section class="sec two" id="s-qual"><div><h3>What you watch for</h3><ul class="l">${p.qual.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>
+    <div id="s-safe"><h3>Safety</h3><div class="warn"><ul class="l">${p.safe.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div></div></section>
+  <section class="sec" id="s-skills"><h3>Skills to master <span class="prog">${done.length}/${p.skills.length}</span></h3>
+    ${p.skills.map((s,i)=>`<label class="chk${done.includes(i)?" on":""}"><input type="checkbox" data-sk="${i}"${done.includes(i)?" checked":""}><span>${esc(s)}</span></label>`).join("")}</section>
+  ${n?`<section class="sec" id="s-next"><h3>Moving up</h3><div class="next">
+    <p>Next rung: <button type="button" data-go="${n.id}">${esc(n.title)}</button>. ${esc(p.next.time)}</p>
+    <ul class="l" style="margin-top:8px">${p.next.show.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div></section>`:""}
+  ${qz.length?`<section class="sec" id="s-quiz"><h3>Ready to move up? <span class="score">${Object.keys(ans).length?right+" of "+qz.length+" right":""}</span></h3>
+    ${qz.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q.q)}</p><div class="opts">${q.a.map((a,j)=>{
+      const picked=ans[i];const cls=picked===undefined?"":(j===q.c?" right":(j===picked?" wrong":""));
+      return `<button type="button" class="opt${cls}" data-q="${i}" data-a="${j}">${esc(a)}</button>`}).join("")}</div>
+      ${ans[i]!==undefined?`<p class="why">${ans[i]===q.c?"Right. ":"Not quite. "}${esc(q.why)}</p>`:""}</div>`).join("")}
+    ${Object.keys(ans).length?'<button type="button" class="reset" id="retry">Try the quiz again</button>':""}</section>`:""}`;
+  const sh=document.getElementById("sheet");
+  sh.querySelector("#me").onclick=()=>{st.me=st.me===p.id?null:p.id;save();render()};
+  sh.querySelectorAll("[data-sk]").forEach(c=>c.onchange=()=>{const i=+c.dataset.sk;const d=new Set(st.done[p.id]||[]);c.checked?d.add(i):d.delete(i);st.done[p.id]=[...d].sort((a,b)=>a-b);save();render()});
+  sh.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go,true));
+  sh.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const a=st.quiz[p.id]||{};if(a[b.dataset.q]!==undefined)return;a[b.dataset.q]=+b.dataset.a;st.quiz[p.id]=a;save();render()});
+  sh.querySelectorAll("[data-j]").forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.j).scrollIntoView({behavior:"smooth",block:"start"})});
+  const r=sh.querySelector("#retry");if(r)r.onclick=()=>{delete st.quiz[p.id];save();render()};
+}
+
+function render(){const y=window.scrollY;drawLadder();drawSheet();window.scrollTo(0,y)}
+function go(id,scroll){
+  if(!byId[id])return;sel=id;
+  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  render();
+  if(scroll){const sh=document.getElementById("sheet");const r=sh.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)sh.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+
+document.getElementById("flow").innerHTML=FLOW.map(([h,t],i)=>`<div><b>${i+1}. ${esc(h)}</b>${esc(t)}</div>`).join("");
+document.getElementById("flutebody").innerHTML=FLUTES.map(r=>`<tr><td data-l="Flute"><b>${r[0]}</b></td><td data-l="Height" style="white-space:nowrap">${r[1]}</td><td data-l="Flutes per foot">${r[2]}</td><td data-l="Take-up">${r[3]}</td><td data-l="Used for">${r[4]}</td></tr>`).join("");
+document.getElementById("defbody").innerHTML=DEFECTS.map(r=>`<tr><td data-l="Defect"><b>${r[0]}</b></td><td data-l="Looks like">${r[1]}</td><td data-l="Causes">${r[2]}</td><td data-l="Fixed at">${r[3]}</td></tr>`).join("");
+document.getElementById("tips").innerHTML=TIPS.map(([h,t])=>`<div><b>${esc(h)}</b>${esc(t)}</div>`).join("");
+const gl=document.getElementById("gl");
+const drawGl=q=>{q=q.trim().toLowerCase();const m=GL.slice().sort((a,b)=>a[0].localeCompare(b[0])).filter(([t,d])=>!q||t.toLowerCase().includes(q)||d.toLowerCase().includes(q));
+  gl.innerHTML=m.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("");document.getElementById("glnone").hidden=m.length>0};
+document.getElementById("gq").addEventListener("input",e=>drawGl(e.target.value));drawGl("");
+document.getElementById("reset").onclick=()=>{const b=document.getElementById("reset");
+  if(b.dataset.sure){st={me:null,done:{},quiz:{}};save();b.textContent="Clear my progress";delete b.dataset.sure;render()}
+  else{b.dataset.sure="1";b.textContent="Tap again to clear everything"}};
+
+drawLine();
+const fromHash=()=>location.hash.slice(1);
+go(byId[fromHash()]?fromHash():(st.me||"stacker"),false);
+addEventListener("hashchange",()=>{if(byId[fromHash()]&&fromHash()!==sel)go(fromHash(),true)});
+}
+</script>
+</body>
+</html>
